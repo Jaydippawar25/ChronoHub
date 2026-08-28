@@ -29,24 +29,6 @@ export default function Login() {
     }
   }
 
-  async function handleDemoLogin(email, password) {
-    setLoading(true)
-    try {
-      const u = await login(email, password)
-      const isTargetAdmin = email.toLowerCase() === 'ram12@gmail.com' || email.includes('admin') || u?.email?.toLowerCase() === 'ram12@gmail.com' || u?.email?.includes('admin')
-      if (isTargetAdmin) {
-        toast.success('Welcome Admin — Redirecting to Control Panel')
-        navigate('/admin')
-      } else {
-        navigate('/')
-      }
-    } catch (err) {
-      toast.error('Demo sign in failed')
-    } finally {
-      setLoading(false)
-    }
-  }
-
   return (
     <div className="min-h-[85vh] flex items-center justify-center px-4 py-12 bg-[#FAF8F5] dark:bg-charcoal-950 text-charcoal-900 dark:text-gold-50">
       <div className="w-full max-w-md space-y-8 rounded-3xl border border-charcoal-900/10 dark:border-gold-100/10 bg-white dark:bg-charcoal-900 p-8 shadow-2xl backdrop-blur-md">
@@ -109,41 +91,11 @@ export default function Login() {
           </button>
         </form>
 
-        {/* Quick Demo Accounts */}
-        <div className="space-y-3 pt-2 border-t border-charcoal-900/10 dark:border-gold-100/10">
-          <p className="text-center text-[11px] font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">
-            Instant Admin & Demo Sign-In
-          </p>
-          <div className="grid grid-cols-2 gap-3 text-xs">
-            <button
-              type="button"
-              onClick={() => handleDemoLogin('ram12@gmail.com', 'password123')}
-              className="col-span-2 rounded-xl border border-gold-400/60 bg-gold-400/30 py-3 text-center font-bold text-gold-800 dark:text-gold-200 hover:bg-gold-400/40 transition-colors shadow-md flex items-center justify-center gap-2"
-            >
-              <span>⚡</span> Sign In as Ram (Admin)
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDemoLogin('customer@chronohub.com', 'password123')}
-              className="rounded-xl border border-charcoal-900/10 dark:border-gold-100/10 bg-[#F2ECE1] dark:bg-charcoal-850 py-2.5 text-center font-bold text-charcoal-900 dark:text-gold-100 hover:border-gold-500 transition-colors shadow-sm"
-            >
-              👤 Customer Demo
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDemoLogin('admin@chronohub.com', 'password123')}
-              className="rounded-xl border border-gold-400/40 bg-gold-400/20 py-2.5 text-center font-bold text-gold-700 dark:text-gold-300 hover:bg-gold-400/30 transition-colors shadow-sm"
-            >
-              👑 Main Admin
-            </button>
-          </div>
-        </div>
-
         {/* Google OAuth Button */}
         <div>
           <button
             type="button"
-            onClick={() => loginWithGoogle().then(() => navigate('/'))}
+            onClick={() => loginWithGoogle().then(() => navigate('/')).catch((err) => toast.error(err.message?.replace('Firebase: ', '') || 'Google sign in failed'))}
             className="btn-outline w-full !border-charcoal-900/20 dark:!border-gold-100/15 text-xs py-2.5 font-bold flex items-center justify-center gap-2"
           >
             <span>🌐</span> Continue with Google

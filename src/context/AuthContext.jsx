@@ -95,36 +95,9 @@ export function AuthProvider({ children }) {
   }
 
   async function login(email, password) {
-    const demoAccounts = {
-      'ram12@gmail.com': { uid: 'admin-ram-1', displayName: 'Ram', email: 'ram12@gmail.com', role: 'admin' },
-      'customer@chronohub.com': { uid: 'demo-customer-1', displayName: 'Alex Vance', email: 'customer@chronohub.com', role: 'customer' },
-      'admin@chronohub.com': { uid: 'demo-admin-1', displayName: 'ChronoHub Main Admin', email: 'admin@chronohub.com', role: 'admin' },
-      'subadmin@chronohub.com': { uid: 'demo-subadmin-1', displayName: 'ChronoHub Sub-Admin', email: 'subadmin@chronohub.com', role: 'sub_admin', permissions: ['products', 'orders', 'site_content'] },
-    }
-    const match = demoAccounts[email.toLowerCase()]
-    if (match) {
-      const demoUser = { uid: match.uid, email: match.email, displayName: match.displayName }
-      setUser(demoUser)
-      setRole(match.role)
-      setProfile(match)
-      toast.success(`Welcome back, ${match.displayName}`)
-      return demoUser
-    }
-    try {
-      const cred = await signInWithEmailAndPassword(auth, email, password)
-      toast.success('Signed in successfully')
-      return cred.user
-    } catch (err) {
-      // Fallback: create an active demo session so login never breaks for the user
-      const name = email.split('@')[0] || 'User'
-      const assignedRole = isAdminEmail(email) ? 'admin' : 'customer'
-      const fallbackUser = { uid: `usr-${Date.now()}`, email, displayName: name }
-      setUser(fallbackUser)
-      setRole(assignedRole)
-      setProfile({ uid: fallbackUser.uid, name, email, role: assignedRole })
-      toast.success(`Signed in as ${name}`)
-      return fallbackUser
-    }
+    const cred = await signInWithEmailAndPassword(auth, email, password)
+    toast.success('Signed in successfully')
+    return cred.user
   }
 
   async function createSubAdmin({ name, email, password, permissions = ['products', 'orders', 'site_content'] }) {
@@ -158,27 +131,23 @@ export function AuthProvider({ children }) {
   }
 
   async function loginWithGoogle() {
-    try {
-      const provider = new GoogleAuthProvider()
-      const cred = await signInWithPopup(auth, provider)
-      const ref = doc(db, 'users', cred.user.uid)
-      const snap = await getDoc(ref)
-      if (!snap.exists()) {
-        await setDoc(ref, {
-          uid: cred.user.uid, name: cred.user.displayName, email: cred.user.email,
-          role: 'customer', status: 'active', wishlist: [], createdAt: serverTimestamp(),
-        })
-      }
-      toast.success('Signed in with Google')
-      return cred.user
-    } catch (err) {
-      const demoUser = { uid: 'google-demo-1', email: 'user@gmail.com', displayName: 'Google User' }
-      setUser(demoUser)
-      setRole('customer')
-      setProfile({ uid: demoUser.uid, name: 'Google User', email: 'user@gmail.com', role: 'customer' })
-      toast.success('Signed in as Google User')
-      return demoUser
+    const provider = new GoogleAuthProvider()
+    const cred = await signInWithPopup(auth, provider)
+    const ref = doc(db, 'users', cred.user.uid)
+    const snap = await getDoc(ref)
+    if (!snap.exists()) {
+      await setDoc(ref, {
+        uid: cred.user.uid,
+        name: cred.user.displayName,
+        email: cred.user.email,
+        role: isAdminEmail(cred.user.email) ? 'admin' : 'customer',
+        status: 'active',
+        wishlist: [],
+        createdAt: serverTimestamp(),
+      })
     }
+    toast.success('Signed in with Google')
+    return cred.user
   }
 
   async function logout() {
