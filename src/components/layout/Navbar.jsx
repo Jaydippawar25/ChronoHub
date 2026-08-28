@@ -44,8 +44,9 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-charcoal-900/10 dark:border-gold-100/10 bg-white/95 dark:bg-charcoal-950/95 backdrop-blur-md shadow-sm">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
-        <Link to="/" className="font-display text-xl sm:text-2xl font-bold tracking-tight text-charcoal-900 dark:text-gold-100">
-          {prefix}<span className="text-gold-500">{highlight}</span>
+        <Link to="/" className="flex items-center gap-2 font-display text-xl sm:text-2xl font-bold tracking-tight text-charcoal-900 dark:text-gold-100">
+          <img src="/favicon.png" alt="ChronoHub Logo" className="h-7 w-7 sm:h-8 sm:w-8 rounded-full object-cover border border-gold-400/40 shadow-sm" />
+          <span>{prefix}<span className="text-gold-500">{highlight}</span></span>
         </Link>
 
         {/* Desktop Search */}
