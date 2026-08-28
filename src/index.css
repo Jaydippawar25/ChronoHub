@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, ::before, ::after {
+    box-sizing: border-box;
+  }
+  html, body, #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    @apply bg-[#FAF8F5] text-charcoal-900 dark:bg-charcoal-950 dark:text-gold-50 font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    @apply bg-gold-400/30 text-charcoal-950;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 hover:bg-gold-400 dark:bg-gold-400 dark:hover:bg-gold-300 px-6 py-3 text-sm font-bold text-charcoal-950 shadow-md shadow-gold-500/20 transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-charcoal-900/20 dark:border-gold-400/40 bg-white/70 dark:bg-transparent px-6 py-3 text-sm font-semibold text-charcoal-900 dark:text-gold-100 hover:border-gold-500 hover:text-gold-600 dark:hover:bg-gold-400/10 transition-all duration-200;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-charcoal-900/20 dark:border-gold-100/20 bg-white dark:bg-charcoal-900/80 px-4 py-2.5 text-sm text-charcoal-900 dark:text-gold-50 outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 transition-all shadow-sm;
+  }
+  .input-field::placeholder {
+    color: #6b7280;
+  }
+  .dark .input-field::placeholder {
+    color: rgba(245, 236, 212, 0.4);
+  }
+  .card {
+    @apply rounded-2xl border border-charcoal-900/10 dark:border-gold-100/10 bg-white dark:bg-charcoal-900 shadow-md shadow-charcoal-900/5 hover:border-gold-400/40 hover:shadow-lg transition-all duration-300;
+  }
+  .placeholder-box {
+    @apply flex items-center justify-center bg-gold-50/80 dark:bg-charcoal-850 text-xs uppercase tracking-widest text-gold-600 dark:text-gold-400;
+  }
+  .skeleton {
+    @apply rounded-xl bg-charcoal-900/10 dark:bg-white/10 animate-pulse;
+  }
+}
